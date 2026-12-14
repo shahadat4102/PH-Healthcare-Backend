@@ -103,6 +103,11 @@ const applyAsDoctor = async (
     const otpkey = `doctor-application-otp:${payload.user.email}`
     const otpValue = crypto.randomInt(100000, 1000000).toString();
 
+    // Log OTP in development mode
+    if (config.node_env === "development") {
+        console.log(`[dev] Doctor Application OTP | ${payload.user.email} : ${otpValue}`);
+    }
+
     await redisClient.set(otpkey, otpValue, {
         expiration : {
             type : "EX",
@@ -119,7 +124,7 @@ const applyAsDoctor = async (
             name : payload.user.name,
             email : payload.user.email,
             otp : otpValue,
-            expirationMinutes : expirationSecond /60,
+            expirationMinute : expirationSecond /60,
         }
 
         const html = await ejs.renderFile(templatePath, templateData)
@@ -209,7 +214,7 @@ const approveDoctor = async (payload : IApproveDoctorPayload,  reviewer : Requst
             rejectionReason:
             verificationStatus === DoctorVerificationStatus.REJECTED ? rejectionReason : null,
             reviewedBy: reviewer.userId,
-            reviewedAt : new Date()
+            reviewedAt : new Date(),
         },
     });
 
@@ -390,9 +395,8 @@ const getAvailableDoctorByTodaySSchedul = async (query: IQuery) => {
                     status: ScheduleStatus.PUBLISHED,
                     availableSlots: { gt: 0 },
                     startDateTime: {
-                        gte: startofToday,       // আজকের এখন থেকে
+                        gte: startofToday,       // আজকের শুরু থেকে
                         lt: startOfTomorrow,   // আজকের শেষ পর্যন্ত
-                        gt: now,
                     },
                 }
             }
@@ -435,7 +439,7 @@ const getAvailableDoctorByTodaySSchedul = async (query: IQuery) => {
                     status: ScheduleStatus.PUBLISHED,
                     availableSlots: { gt: 0 },
                     startDateTime: {
-                        gte: now,
+                        gte: startofToday,
                         lt: startOfTomorrow,
                     },
                 },

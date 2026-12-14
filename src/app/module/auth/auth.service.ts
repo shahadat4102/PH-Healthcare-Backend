@@ -42,6 +42,10 @@ const registerPatient = async (payload: IRegisterPatientPayload) => {
 	const otpkey = `patient-registration-otp:${email}`;
 	const otpValue = crypto.randomInt(100000, 1000000).toString();
 
+	if(config.node_env === "development"){
+		console.log(`[dev] OTP | ${email} : ${otpValue}`)
+	}
+
 	await redisClient.set(otpkey, otpValue, {
 		expiration: {
 			 type: "EX",
@@ -59,7 +63,8 @@ const registerPatient = async (payload: IRegisterPatientPayload) => {
 
 	await redisClient.set(registrationKey, JSON.stringify(redisUserDataPayload), {
 		expiration: 
-		{ type: "EX",
+		{ 
+			type: "EX",
 			 value: expiresSeconds 
 			},
 	});

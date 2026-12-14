@@ -13,9 +13,8 @@ import { UpdateDoctorProfileValidationZodSchema } from "./doctor.validation";
 
 const router = Router();
 
-
+// Public routes - NO AUTH
 router.post("/apply-as-doctor", 
-   // validateReqest(uservalidation.ResetPasswordZodSchema),
    upload.fields([
      {
         name : "resume",
@@ -32,7 +31,19 @@ router.post("/apply-as-doctor",
 router.post("/apply-as-doctor/verify-email", 
     DoctorController.verifyDoctorEmail);
 
-    
+
+// Public routes — no auth required
+router.get("/public/available-today",
+    DoctorController.getAvailableDoctorByTodaySSchedul);
+
+router.get("/public/all-doctor",
+    DoctorController.getAllDoctorsListpublic);
+
+router.get("/public/:doctorId",
+    DoctorController.getSingleDoctorPublicProfile);
+
+
+// Protected routes - AUTH REQUIRED
 
  router.post("/approve-doctor",    
    auth(Role.ADMIN, Role.SUPER_ADMIN),
@@ -46,21 +57,11 @@ router.post("/apply-as-doctor/verify-email",
     DoctorController.getAllDoctors);
 
 
- router.patch("/updat-my-profile",    
+ router.patch("/update-my-profile",    
    auth(Role.DOCTOR),
    validateReqest(UpdateDoctorProfileValidationZodSchema),
    DoctorController.updateDoctorProfile);    
 
-
-// Public routes — no auth required
-router.get("/public/available-today",
-    DoctorController.getAvailableDoctorByTodaySSchedul);
-
-router.get("/public/all-doctor",
-    DoctorController.getAllDoctorsListpublic);
-
-router.get("/public/:doctorId",
-    DoctorController.getSingleDoctorPublicProfile);
 
 
 export const DoctorRoutes = router;

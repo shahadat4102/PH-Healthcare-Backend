@@ -45,5 +45,9 @@ router.post("/reset-password",
 	validateReqest(uservalidation.ResetPasswordZodSchema),
 	AuthController.resetPassword);
 
+router.post("/logout", 
+	AuthController.logout);	
+
+
 
 export const AuthRoutes = router;

@@ -40,14 +40,15 @@ const bookappointment = async (payload:  IBookAppointmentPayoad, user: RequstUse
 		throw new AppError(httpStatus.BAD_REQUEST, "This schedule Is Not Published Yet")
 	}
 
-	const now = new Date();
-	if(!isSameDay(now, schedule.startDateTime)){
-		throw new AppError(httpStatus.BAD_REQUEST, "This schedule Is Not Available Today")
-	}
+	// Temporarily disabled for testing
+	// const now = new Date();
+	// if(!isSameDay(now, schedule.startDateTime)){
+	// 	throw new AppError(httpStatus.BAD_REQUEST, "This schedule Is Not Available Today")
+	// }
   
-	if(!isBefore(now, schedule.startDateTime)){
-      throw new AppError(httpStatus.BAD_REQUEST, "This schedule Has Already Started")
-	}
+	// if(!isBefore(now, schedule.endDateTime)){
+    //   throw new AppError(httpStatus.BAD_REQUEST, "This schedule Has Already Ended")
+	// }
 
    
 	const ExistingAppointment = await prisma.appointment.findFirst({

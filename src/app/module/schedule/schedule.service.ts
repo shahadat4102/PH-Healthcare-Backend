@@ -467,7 +467,7 @@ const getTodaysSchedule = async  (query : IQuery) => {
         },
         {
             startDateTime : {
-                gte : now,
+                gte : startOfToday,
                 lt : startOfTomorrow
             }
         },
